@@ -1,0 +1,32 @@
+[package]
+name = "diskhog"
+version = "0.1.0"
+edition = "2024"
+description = "Find out what is eating your disk space: a fast, read-only disk usage analyzer with cleanup hints"
+license = "MIT"
+repository = "https://github.com/jeonghun917/diskhog"
+readme = "README.md"
+keywords = ["disk", "du", "disk-usage", "cleanup", "cli"]
+categories = ["command-line-utilities", "filesystem"]
+
+[dependencies]
+anstream = "1.0.1"
+anstyle = "1.0.15"
+clap = { version = "4.6.10", features = ["derive"] }
+rayon = "1.12.0"
+terminal_size = "0.4.4"
+unicode-width = "0.2.3"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Globalization"] }
+
+[target."cfg(unix)".dependencies]
+libc = "0.2.191"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
